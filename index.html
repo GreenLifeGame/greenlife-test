@@ -6,7 +6,7 @@
          anything but 0 on a notched phone. Without it the padding below is
          silently a no-op on exactly the devices that need it. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>GREEN LIFE — dev preview</title>
+    <title>GREEN LIFE 420 Edition | GreenLifeGame</title>
     <!-- Tailwind is compiled at build time (tailwind.css, imported by main.jsx). It used to load
          from https://cdn.tailwindcss.com here — a third-party script with access to this page
          (wallet connects, admin signing), and it DID ship to the live site despite an old comment
@@ -151,6 +151,11 @@
       }
       .nav-safe { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
     </style>
+    <!-- home-screen icon + name (Cody 2026-12-11: saved links showed a grey G) -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/app-icon-192.png" />
+    <meta name="apple-mobile-web-app-title" content="GREEN LIFE" />
     <script type="module" crossorigin src="/assets/index-Dgbi2mbP.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-MZZG6C6L.css">
   </head>
