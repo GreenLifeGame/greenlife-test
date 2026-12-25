@@ -12,6 +12,7 @@
 #shop{position:fixed;inset:0;z-index:50;overflow-y:auto;background:#07040f;transition:opacity .35s;-webkit-tap-highlight-color:transparent;user-select:none}
 #shop.off{opacity:0;pointer-events:none}
 #go.wait{filter:grayscale(1) brightness(.6)}
+.qty{display:flex;align-items:center;gap:6px;margin-bottom:8px}.qty b,.qty i{font:900 18px "Arial Black";width:44px;height:40px;line-height:40px;text-align:center;border-radius:10px;background:#150d29;border:1px solid #33265c;color:#fff;font-style:normal}.qty i{font-size:13px;color:#b6a9de;width:40px}.qty span{flex:1;text-align:center;font:900 20px "Arial Black"}.qty b+span+b{margin-right:6px}
 
 #shop *{box-sizing:border-box}#shop::-webkit-scrollbar{display:none}
 #p{width:100%;max-width:460px;margin:0 auto;min-height:100%;position:relative;overflow:hidden;font-family:Arial,sans-serif;color:#efeaff;
@@ -54,7 +55,8 @@
 <div class="dots"><i></i><i class="on"></i><i></i></div>
 <h1>GLG LOUNGE PACK</h1><div class="sub">1 graded slab inside · rip it yourself</div>
 <div class="buy"><div class="pay"><span class="on" id="payg" onclick="PRpay(1)">Pay with GREEN</span><span id="pays" onclick="PRpay(0)">Pay with SOL</span></div>
-<div class="go" id="go" onclick="PRopen()"><span id="gotxt">LOADING…</span> <small>$1.00</small></div><div class="note" id="shopnote">TEST PACK, no payment</div></div>
+<div class="qty"><b onclick="PRqty(PRn-1)">−</b><span id="qn">1</span><b onclick="PRqty(PRn+1)">+</b><i onclick="PRqty(1)">1</i><i onclick="PRqty(5)">5</i><i onclick="PRqty(10)">10</i></div>
+<div class="go" id="go" onclick="PRopen()"><span id="gotxt">LOADING…</span> <small id="price">$1.00</small></div><div class="note" id="shopnote">TEST PACK, no payment</div></div>
 <div class="sec"><h2>ODDS PER PACK<em>Epic or better at least every 10 packs</em></h2><div class="odds">
 <div style="--c:#cfd3da"><b>50%</b><span>COMMON</span></div><div style="--c:#52e300"><b>25%</b><span>UNCOMMON</span></div><div style="--c:#4da6ff"><b>14%</b><span>RARE</span></div>
 <div style="--c:#c86bff"><b>7.5%</b><span>EPIC</span></div><div style="--c:#ffc93c"><b>2.9%</b><span>LEGENDARY</span></div><div style="--c:#ff5fa2"><b>0.6%</b><span>MYTHICAL</span></div></div></div>
@@ -68,15 +70,16 @@
 <div class="pl" style="--c:#4da6ff"><i style="background-image:url(shop/img/ball.jpg)"></i><b>Afterglow Ball</b><span>RARE</span><u>9bNf…Lq3x · 6 min ago</u></div>
 <div class="pl" style="--c:#cfd3da"><i style="background-image:url(shop/img/deinonychus.jpg)"></i><b>Deinonychus</b><span>COMMON</span><u>F2ay…0mPd · 7 min ago</u></div></div><div style="height:16px"></div></div></div>
 <script>
-var PRgreen = 1, PRok = 0;
+var PRgreen = 1, PRok = 0, PRn = 1;
+function PRqty(n){PRn=Math.max(1,Math.min(10,n));document.getElementById("qn").textContent=PRn+(PRn==1?" pack":" packs");document.getElementById("price").textContent="$"+PRn+".00";if(PRok)document.getElementById("gotxt").textContent=PRn==1?"OPEN PACK":"OPEN "+PRn+" PACKS"}
 function pick(n){for(const k of [1,2]){document.getElementById("p"+k).className=k==n?"on":"";document.getElementById("v"+k).style.display=k==n?"block":"none"}}
 function PRpay(g){PRgreen=g;document.getElementById("payg").className=g?"on":"";document.getElementById("pays").className=g?"":"on"}
-function PRready(){PRok=1;document.getElementById("go").className="go";document.getElementById("gotxt").textContent="OPEN PACK"}
-function PRopen(){if(!PRok)return;window.PR.SendMessage("Show","WebOpen",PRgreen?"green":"sol");PRShop(0)}
+function PRready(){PRok=1;document.getElementById("go").className="go";PRqty(PRn)}
+function PRopen(){if(!PRok)return;window.PR.SendMessage("Show","WebOpen",(PRgreen?"green":"sol")+":"+PRn);PRShop(0)}
 // Unity calls this whenever it enters or leaves the buy step
 window.PRShop=function(show,msg){var s=document.getElementById("shop");s.className=show?"":"off";if(show)s.scrollTop=0;
   document.getElementById("shopnote").textContent=msg&&msg.length?msg:"TEST PACK, no payment"}
-pick(1);document.getElementById("go").className="go wait";
+pick(1);PRqty(1);document.getElementById("go").className="go wait";
 </script>
 
     <div id="unity-container" class="unity-desktop">
@@ -123,12 +126,12 @@ pick(1);document.getElementById("go").className="go wait";
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/a0180ba3b2e0312f1c67c25ab6d23190.loader.js";
+      var loaderUrl = buildUrl + "/68ffe09e2ea37375726d8ec2839dfcdc.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/ec299b0aced45ae247275e9ea5fc3318.data.unityweb",
-        frameworkUrl: buildUrl + "/c61c94e8e1d7c0fd366d035d1e1fecc7.framework.js.unityweb",
-        codeUrl: buildUrl + "/4258d779fb518b8d98aa7f8c219de1e0.wasm.unityweb",
+        dataUrl: buildUrl + "/2b04bcd974f8fe7e334985a07c058776.data.unityweb",
+        frameworkUrl: buildUrl + "/88fb645c35c250f0557c13709cf318a6.framework.js.unityweb",
+        codeUrl: buildUrl + "/fcad32695bca5c6b084771fda23b7f2f.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "GLG Pack Rip",
