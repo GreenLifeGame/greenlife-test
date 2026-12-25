@@ -48,7 +48,7 @@
 .note{text-align:center;font-size:10px;color:#ffd75a;margin-top:7px}
 </style>
 <div id="shop"><div id="p">
-<div class="top"><img src="shop/img/glg-icon.png"><b>GLG LOUNGE</b><span class="w" onclick="PRShop(0)">Test tools</span></div>
+<div class="top"><img src="shop/img/glg-icon.png"><b>GLG LOUNGE</b><span class="w" id="mus" onclick="PRmusic()">Music on</span><span class="w" style="margin-left:6px" onclick="PRShop(0)">Test tools</span></div>
 <div class="tabs"><span class="on">Packs</span><span>My Packs</span><span>My Slabs</span><span>Odds</span></div>
 <div class="stage"><img class="pk l" src="shop/img/pack.jpg"><img class="pk r" src="shop/img/pack.jpg"><img class="pk c" src="shop/img/pack.jpg">
 <span class="soon" style="left:8px">COMING SOON</span><span class="soon" style="right:8px">COMING SOON</span></div>
@@ -70,6 +70,8 @@
 <div class="pl" style="--c:#4da6ff"><i style="background-image:url(shop/img/ball.jpg)"></i><b>Afterglow Ball</b><span>RARE</span><u>9bNf…Lq3x · 6 min ago</u></div>
 <div class="pl" style="--c:#cfd3da"><i style="background-image:url(shop/img/deinonychus.jpg)"></i><b>Deinonychus</b><span>COMMON</span><u>F2ay…0mPd · 7 min ago</u></div></div><div style="height:16px"></div></div></div>
 <script>
+var PRmus = 1;
+function PRmusic(){PRmus=1-PRmus;document.getElementById("mus").textContent=PRmus?"Music on":"Music off";if(PRok)window.PR.SendMessage("Show","WebMusic",PRmus?"1":"0")}
 var PRgreen = 1, PRok = 0, PRn = 1;
 function PRqty(n){PRn=Math.max(1,Math.min(10,n));document.getElementById("qn").textContent=PRn+(PRn==1?" pack":" packs");document.getElementById("price").textContent="$"+PRn+".00";if(PRok)document.getElementById("gotxt").textContent=PRn==1?"OPEN PACK":"OPEN "+PRn+" PACKS"}
 function pick(n){for(const k of [1,2]){document.getElementById("p"+k).className=k==n?"on":"";document.getElementById("v"+k).style.display=k==n?"block":"none"}}
@@ -126,12 +128,12 @@ pick(1);PRqty(1);document.getElementById("go").className="go wait";
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/68ffe09e2ea37375726d8ec2839dfcdc.loader.js";
+      var loaderUrl = buildUrl + "/5091a5802d000ee28333419526c67229.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/2b04bcd974f8fe7e334985a07c058776.data.unityweb",
-        frameworkUrl: buildUrl + "/88fb645c35c250f0557c13709cf318a6.framework.js.unityweb",
-        codeUrl: buildUrl + "/fcad32695bca5c6b084771fda23b7f2f.wasm.unityweb",
+        dataUrl: buildUrl + "/101248a39d05b1012083d691fae5011f.data.unityweb",
+        frameworkUrl: buildUrl + "/f1c86acf5a55a9c8f78f6f8f9af8cd68.framework.js.unityweb",
+        codeUrl: buildUrl + "/e56a9505a042cad7f71eaa616d52235a.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "GLG Pack Rip",
