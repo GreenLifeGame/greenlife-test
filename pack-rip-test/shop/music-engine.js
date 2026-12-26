@@ -203,7 +203,10 @@ export function createGameMusic({ songs, suspense, prefKey, volume = 0.26 }) {
   function sting(kind, tier = 0) {
     if (!setup()) return;
     if (ctx.state === "suspended") ctx.resume();
-    const song = songs[songIdx], st = song.sting || {}, t = ctx.currentTime + 0.02;
+    const song = songs[songIdx], st = song.sting || {};
+    // land ON the music: wait for the next sixteenth the song is about to play (at most about a tenth of a second away)
+    const t = playing ? Math.max(nextTime, ctx.currentTime + 0.01) : ctx.currentTime + 0.02;
+    const at16 = playing ? songStep : 0;
     const bar = Math.floor(songStep / 16), chord = song.chords[bar % song.chords.length];
     const wave = st.wave || "sawtooth", detune = st.detune || [-8, 8], cut = st.cutoff || 2200, beat = step16 * 4;
     if (kind === "clue") {
@@ -218,7 +221,7 @@ export function createGameMusic({ songs, suspense, prefKey, volume = 0.26 }) {
       if (st.toms) tom(t, chord.root * 2, sfx, 1);
       return;
     }
-    // prize: a chord hit, an answer chord from Rare up, a third from Legendary up, and a run of notes climbing through the chord
+    // prize: a chord hit on the beat, an answer chord a beat later from Rare up, a third from Legendary up
     const hits = tier >= 4 ? 3 : tier >= 2 ? 2 : 1;
     for (let h = 0; h < hits; h++) {
       const c = song.chords[(bar + h) % song.chords.length], at = t + h * beat, top = h === hits - 1;
@@ -229,9 +232,17 @@ export function createGameMusic({ songs, suspense, prefKey, volume = 0.26 }) {
       if (st.toms) { tom(at, c.root * 3, sfx, 1); tom(at + step16 * 2, c.root * 2, sfx, 1); }
       noise(at, { dur: 0.5 + 0.2 * tier, type: "highpass", freq: 5000, gain: 0.08 + 0.02 * tier, out: sfx });
     }
-    const last = song.chords[(bar + hits - 1) % song.chords.length], run = [...last.notes, ...last.notes.map((n) => n * 2), last.notes[0] * 4];
-    const count = Math.min(run.length, 3 + tier), gap = st.fast ? step16 * 0.5 : step16, start = t + (hits - 1) * beat + step16;
-    for (let i = 0; i < count; i++) tone(start + i * gap, { f: run[i] * 2, dur: gap * 1.8, gain: 0.06, wave: st.runWave || "square", out: sfx, cutoff: 5200 });
+    // then the song's own lead takes over and ROLLS with the track: its pattern, its sound, on the sixteenths, through the echo,
+    // following whatever chord the song is on, for one bar (two from Epic up). Soft-edged and filtered, so it reads as part of the music.
+    const l = song.lead || { wave: "sawtooth", pattern: [0, 1, 2, 3], octave: 2, every: 2 };
+    const steps = (tier >= 3 ? 32 : 16), from = hits * 4;
+    for (let k = from; k < from + steps; k += l.every) {
+      const sAbs = at16 + k, c = song.chords[Math.floor(sAbs / 16) % song.chords.length];
+      const tones = [...c.notes.slice(0, 3), c.notes[0] * 2];
+      const n = tones[l.pattern[Math.floor(k / l.every) % l.pattern.length] % tones.length];
+      const fade = 1 - (k - from) / steps;
+      synth(t + k * step16, { freqs: [n * l.octave], wave: l.wave, cutoff: 1400 + 1800 * fade, cutoffStart: 600, q: 2, gain: (l.gain ?? 0.04) * (1.2 + 0.25 * tier) * (0.35 + 0.65 * fade), dur: step16 * l.every * 1.6, detune: [-7, 7], toDelay: true, out: sfx });
+    }
   }
 
   /* ---------------- public API ---------------- */

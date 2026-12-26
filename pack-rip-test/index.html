@@ -51,7 +51,7 @@
 <div id="shop"><div id="p">
 <div class="top"><img src="shop/img/glg-icon.png"><b>GLG LOUNGE</b><span class="w" id="mus" onclick="PRmusic()">Music on</span><span class="w" style="margin-left:6px" onclick="PRShop(0)">Test tools</span></div>
 <div class="tabs"><span class="on">Packs</span><span>My Packs</span><span>My Slabs</span><span>Odds</span></div>
-<div class="snd"><em>SOUND</em><span id="sd0" class="on" onclick="PRsound(0)">Techno</span><span id="sd1" onclick="PRsound(1)">Trap</span><span id="sd2" onclick="PRsound(2)">Synthwave</span><span id="sd3" onclick="PRsound(3)">Epic</span><span id="sd4" onclick="PRsound(4)">Arcade</span></div>
+<div class="snd"><em>SOUND</em><span id="sd0" class="on" onclick="PRsound(0)">Night Drive</span><span id="sd1" onclick="PRsound(1)">Neon Sunset</span><span id="sd2" onclick="PRsound(2)">Chrome Chase</span></div>
 <div class="stage"><img class="pk l" src="shop/img/pack.jpg"><img class="pk r" src="shop/img/pack.jpg"><img class="pk c" src="shop/img/pack.jpg">
 <span class="soon" style="left:8px">COMING SOON</span><span class="soon" style="right:8px">COMING SOON</span></div>
 <div class="dots"><i></i><i class="on"></i><i></i></div>
@@ -76,7 +76,7 @@ var PRmus = 1;
 function PRmusic(){PRmus=1-PRmus;document.getElementById("mus").textContent=PRmus?"Music on":"Music off";if(window.LM){if(PRmus)LM.startMusic();else LM.stopMusic()}}
 // the game calls this: 1 = a prize has been revealed (the suspense ends)
 window.PRCue=function(c){if(!window.LM)return;if(c>=30)LM.sting("clue",0);else if(c>=20)LM.sting("rarity",c-20);else if(c>=10){LM.stopSuspense();LM.sting("prize",c-10)}};
-function PRsound(i){PRset=i;for(let k=0;k<5;k++)document.getElementById("sd"+k).className=k==i?"on":"";if(window.LM)LM.setLockedTrack(i)}
+function PRsound(i){PRset=i;for(let k=0;k<3;k++)document.getElementById("sd"+k).className=k==i?"on":"";if(window.LM)LM.setLockedTrack(i)}
 var PRset=0;
 var PRgreen = 1, PRok = 0, PRn = 1;
 function PRqty(n){PRn=Math.max(1,Math.min(10,n));document.getElementById("qn").textContent=PRn+(PRn==1?" pack":" packs");document.getElementById("price").textContent="$"+PRn+".00";if(PRok)document.getElementById("gotxt").textContent=PRn==1?"OPEN PACK":"OPEN "+PRn+" PACKS"}
@@ -92,12 +92,11 @@ pick(1);PRqty(1);document.getElementById("go").className="go wait";
 <script type="module">
 import { createGameMusic } from "./shop/music-engine.js";
 import { SONGS, SUSPENSE } from "./shop/lounge-songs.js";
-window.LM = createGameMusic({ songs: SONGS, suspense: SUSPENSE, prefKey: "glg-lounge-sound", volume: 0.42 });
+window.LM = createGameMusic({ songs: SONGS, suspense: SUSPENSE, prefKey: "glg-lounge-synth", volume: 0.42 });
 PRsound(LM.lockedTrack() ?? 0);
 // browsers only allow sound after a tap: the first tap anywhere on the page starts the music
 window.addEventListener("pointerdown", function once() { window.removeEventListener("pointerdown", once); if (PRmus) LM.startMusic(); });
 </script>
-
     <div id="unity-container" class="unity-desktop">
       <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
       <div id="unity-loading-bar">
