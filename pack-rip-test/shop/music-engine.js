@@ -28,6 +28,7 @@ const TICK_MS = 25;
 const BARS = 32;
 
 export function createGameMusic({ songs, suspense, prefKey, volume = 0.26 }) {
+  let sfx = null;
   let ctx = null, master = null, musicBus = null, duckBus = null, delay = null, susBus = null, noiseBuf = null;
   let timer = null, nextTime = 0, songIdx = 0, songStep = 0, step16 = 0, playing = false;
   let sus = null;   // { timer, next, beat, t0, stopAt }
@@ -57,6 +58,7 @@ export function createGameMusic({ songs, suspense, prefKey, volume = 0.26 }) {
     musicBus = ctx.createGain(); musicBus.gain.value = 0; musicBus.connect(master);
     duckBus = ctx.createGain(); duckBus.connect(musicBus);
     susBus = ctx.createGain(); susBus.gain.value = 0; susBus.connect(master);
+    sfx = ctx.createGain(); sfx.gain.value = 1; sfx.connect(master);
     delay = ctx.createDelay(1);
     const fb = ctx.createGain(); fb.gain.value = 0.34;
     const wet = ctx.createGain(); wet.gain.value = 0.35;
@@ -196,6 +198,42 @@ export function createGameMusic({ songs, suspense, prefKey, volume = 0.26 }) {
     musicBus.gain.cancelScheduledValues(now); musicBus.gain.setValueAtTime(musicBus.gain.value, now); musicBus.gain.linearRampToValueAtTime(playing ? volume : 0, now + 2);
   }
 
+  /* ---------------- game stings: the pack show's musical hits, played in the CURRENT song's key and sound ---------------- */
+  // kind: "clue" (a clue lands), "rarity" (the rarity shows), "prize" (the slab flips). tier 0..5 makes it bigger.
+  function sting(kind, tier = 0) {
+    if (!setup()) return;
+    if (ctx.state === "suspended") ctx.resume();
+    const song = songs[songIdx], st = song.sting || {}, t = ctx.currentTime + 0.02;
+    const bar = Math.floor(songStep / 16), chord = song.chords[bar % song.chords.length];
+    const wave = st.wave || "sawtooth", detune = st.detune || [-8, 8], cut = st.cutoff || 2200, beat = step16 * 4;
+    if (kind === "clue") {
+      tone(t, { f: chord.root * 4, f2: chord.root * 2, dur: 0.28, gain: 0.3, wave: "triangle", out: sfx, cutoff: 900 });
+      if (st.toms) tom(t, chord.root * 2, sfx, 0.9);
+      if (st.tick) perc(t, st.tick, sfx, 0.9);
+      return;
+    }
+    if (kind === "rarity") {
+      synth(t, { freqs: chord.notes.map((n) => n * 2), wave, cutoff: cut + 500 * tier, cutoffStart: cut * 0.35, q: 3, gain: 0.1, dur: 0.9 + 0.12 * tier, detune, toDelay: !!st.echo, out: sfx });
+      tone(t, { f: chord.root * 2, dur: 0.7, gain: 0.3, wave: st.sub ? "sine" : "triangle", out: sfx, cutoff: 700 });
+      if (st.toms) tom(t, chord.root * 2, sfx, 1);
+      return;
+    }
+    // prize: a chord hit, an answer chord from Rare up, a third from Legendary up, and a run of notes climbing through the chord
+    const hits = tier >= 4 ? 3 : tier >= 2 ? 2 : 1;
+    for (let h = 0; h < hits; h++) {
+      const c = song.chords[(bar + h) % song.chords.length], at = t + h * beat, top = h === hits - 1;
+      const freqs = c.notes.map((n) => n * 2).concat(tier >= 3 && top ? c.notes.map((n) => n * 4) : []);
+      synth(at, { freqs, wave, cutoff: cut + 600 * tier, cutoffStart: st.slow ? cut * 0.3 : undefined, q: 2, gain: 0.11, dur: top ? 1.2 + 0.25 * tier : beat * 1.1, detune, toDelay: !!st.echo, out: sfx });
+      kick(at, { tone: "deep", out: sfx, gain: 0.9, pump: false });
+      if (st.sub) tone(at, { f: c.root * 4, f2: c.root * 2, dur: 1.1, gain: 0.45, wave: "sine", out: sfx, cutoff: 600 });
+      if (st.toms) { tom(at, c.root * 3, sfx, 1); tom(at + step16 * 2, c.root * 2, sfx, 1); }
+      noise(at, { dur: 0.5 + 0.2 * tier, type: "highpass", freq: 5000, gain: 0.08 + 0.02 * tier, out: sfx });
+    }
+    const last = song.chords[(bar + hits - 1) % song.chords.length], run = [...last.notes, ...last.notes.map((n) => n * 2), last.notes[0] * 4];
+    const count = Math.min(run.length, 3 + tier), gap = st.fast ? step16 * 0.5 : step16, start = t + (hits - 1) * beat + step16;
+    for (let i = 0; i < count; i++) tone(start + i * gap, { f: run[i] * 2, dur: gap * 1.8, gain: 0.06, wave: st.runWave || "square", out: sfx, cutoff: 5200 });
+  }
+
   /* ---------------- public API ---------------- */
   function startMusic() {
     if (!setup()) return false;
@@ -216,7 +254,7 @@ export function createGameMusic({ songs, suspense, prefKey, volume = 0.26 }) {
     musicBus.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.4);
   }
   return {
-    startMusic, stopMusic, startSuspense, stopSuspense, musicPreferred: preferred,
+    sting, startMusic, stopMusic, startSuspense, stopSuspense, musicPreferred: preferred,
     skipTrack: () => { if (ctx) loadSong(songIdx + 1); },
     trackNames: () => songs.map((x) => x.name),
     lockedTrack: () => locked,
