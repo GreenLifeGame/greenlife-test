@@ -71,17 +71,26 @@
 <div class="pl" style="--c:#cfd3da"><i style="background-image:url(shop/img/deinonychus.jpg)"></i><b>Deinonychus</b><span>COMMON</span><u>F2ay…0mPd · 7 min ago</u></div></div><div style="height:16px"></div></div></div>
 <script>
 var PRmus = 1;
-function PRmusic(){PRmus=1-PRmus;document.getElementById("mus").textContent=PRmus?"Music on":"Music off";if(PRok)window.PR.SendMessage("Show","WebMusic",PRmus?"1":"0")}
+function PRmusic(){PRmus=1-PRmus;document.getElementById("mus").textContent=PRmus?"Music on":"Music off";if(window.LM){if(PRmus)LM.startMusic();else LM.stopMusic()}}
+// the game calls this: 1 = a prize has been revealed (the suspense ends)
+window.PRCue=function(c){if(window.LM&&c==1)LM.stopSuspense()};
 var PRgreen = 1, PRok = 0, PRn = 1;
 function PRqty(n){PRn=Math.max(1,Math.min(10,n));document.getElementById("qn").textContent=PRn+(PRn==1?" pack":" packs");document.getElementById("price").textContent="$"+PRn+".00";if(PRok)document.getElementById("gotxt").textContent=PRn==1?"OPEN PACK":"OPEN "+PRn+" PACKS"}
 function pick(n){for(const k of [1,2]){document.getElementById("p"+k).className=k==n?"on":"";document.getElementById("v"+k).style.display=k==n?"block":"none"}}
 function PRpay(g){PRgreen=g;document.getElementById("payg").className=g?"on":"";document.getElementById("pays").className=g?"":"on"}
 function PRready(){PRok=1;document.getElementById("go").className="go";PRqty(PRn)}
-function PRopen(){if(!PRok)return;window.PR.SendMessage("Show","WebOpen",(PRgreen?"green":"sol")+":"+PRn);PRShop(0)}
+function PRopen(){if(!PRok)return;if(window.LM&&PRmus){LM.startMusic();LM.startSuspense()}window.PR.SendMessage("Show","WebOpen",(PRgreen?"green":"sol")+":"+PRn);PRShop(0)}
 // Unity calls this whenever it enters or leaves the buy step
-window.PRShop=function(show,msg){var s=document.getElementById("shop");s.className=show?"":"off";if(show)s.scrollTop=0;
+window.PRShop=function(show,msg){if(show&&window.LM)LM.stopSuspense();var s=document.getElementById("shop");s.className=show?"":"off";if(show)s.scrollTop=0;
   document.getElementById("shopnote").textContent=msg&&msg.length?msg:"TEST PACK, no payment"}
 pick(1);PRqty(1);document.getElementById("go").className="go wait";
+</script>
+<script type="module">
+import { createGameMusic } from "./shop/music-engine.js";
+import { SONGS, SUSPENSE } from "./shop/lounge-songs.js";
+window.LM = createGameMusic({ songs: SONGS, suspense: SUSPENSE, prefKey: "glg-lounge-music", volume: 0.42 });
+// browsers only allow sound after a tap: the first tap anywhere on the page starts the music
+window.addEventListener("pointerdown", function once() { window.removeEventListener("pointerdown", once); if (PRmus) LM.startMusic(); });
 </script>
 
     <div id="unity-container" class="unity-desktop">
@@ -128,12 +137,12 @@ pick(1);PRqty(1);document.getElementById("go").className="go wait";
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/34376bb37522f405ac09d682c706f435.loader.js";
+      var loaderUrl = buildUrl + "/dc41c5483bed413020051de1d725927e.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/248c6567c41a6718727d21907ebb9429.data.unityweb",
-        frameworkUrl: buildUrl + "/f1c86acf5a55a9c8f78f6f8f9af8cd68.framework.js.unityweb",
-        codeUrl: buildUrl + "/618982e6cc72640a93dbbdfee70675fb.wasm.unityweb",
+        dataUrl: buildUrl + "/abcbe169251f3b9a205d3d64bac15b0c.data.unityweb",
+        frameworkUrl: buildUrl + "/8bc152db7e1fc88ad72185661b27b9f8.framework.js.unityweb",
+        codeUrl: buildUrl + "/ab20a172ed532434abf206a4a70bc353.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "GLG Pack Rip",
