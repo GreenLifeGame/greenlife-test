@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>GLG Slots test 59</title>
+    <title>GLG Slots test 60</title>
     <meta name="robots" content="noindex">
     <meta name="description" content="Play it right in your browser. Pretend gems only: nothing to buy, nothing to win.">
     <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@GreenLifeGame"><meta name="twitter:title" content="Emberwake: free slots demo"><meta name="twitter:description" content="Play it right in your browser. Pretend gems only: nothing to buy, nothing to win."><meta name="twitter:image" content="https://test.greenlifegame.com/slots-test/x-card.jpg">
-    <meta property="og:type" content="website"><meta property="og:url" content="https://test.greenlifegame.com/slots-test/"><meta property="og:title" content="Emberwake: free slots demo"><meta property="og:description" content="Play it right in your browser. Pretend gems only: nothing to buy, nothing to win."><meta property="og:image" content="https://test.greenlifegame.com/slots-test/x-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+    <meta property="og:type" content="website"><meta property="og:url" content="https://test.greenlifegame.com/slots-test/?demo=1"><meta property="og:title" content="Emberwake: free slots demo"><meta property="og:description" content="Play it right in your browser. Pretend gems only: nothing to buy, nothing to win."><meta property="og:image" content="https://test.greenlifegame.com/slots-test/x-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
     <style>html,body{background:#0b0806}.unity-desktop #unity-footer{display:none}</style>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
@@ -29,6 +29,7 @@
       </div>
     </div>
     <script>
+      if (/demo/i.test(location.search)) document.title = "Emberwake: free slots demo";
       var canvas = document.querySelector("#unity-canvas");
 
       // Shows a temporary message banner/ribbon for a few seconds, or
@@ -57,12 +58,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/448c3f5c9a4904454fda4dddf423f099.loader.js";
+      var loaderUrl = buildUrl + "/57a2fc6c782647051e584fb225de4029.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/ac56fca1e569cfe43b39ebf6fb522fba.data.unityweb",
+        dataUrl: buildUrl + "/e6d4ed2df078b5f3e875f5c1dfe09027.data.unityweb",
         frameworkUrl: buildUrl + "/38e74bc6ac920e0fca731d264e7bbd59.framework.js.unityweb",
-        codeUrl: buildUrl + "/328689189553d57fcf7f25131c6c1c0e.wasm.unityweb",
+        codeUrl: buildUrl + "/aa5382bbd8f0388a8376e2802723fde7.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "GLG Emberwake Slots",
