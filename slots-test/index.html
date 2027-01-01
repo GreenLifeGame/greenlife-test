@@ -4,6 +4,11 @@
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <title>GLG Slots test 59</title>
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Play it right in your browser. Pretend gems only: nothing to buy, nothing to win.">
+    <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@GreenLifeGame"><meta name="twitter:title" content="Emberwake: free slots demo"><meta name="twitter:description" content="Play it right in your browser. Pretend gems only: nothing to buy, nothing to win."><meta name="twitter:image" content="https://test.greenlifegame.com/slots-test/x-card.jpg">
+    <meta property="og:type" content="website"><meta property="og:url" content="https://test.greenlifegame.com/slots-test/"><meta property="og:title" content="Emberwake: free slots demo"><meta property="og:description" content="Play it right in your browser. Pretend gems only: nothing to buy, nothing to win."><meta property="og:image" content="https://test.greenlifegame.com/slots-test/x-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+    <style>html,body{background:#0b0806}.unity-desktop #unity-footer{display:none}</style>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
@@ -104,8 +109,8 @@
 
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "960px";
-        canvas.style.height = "600px";
+        var fit = function () { var h = window.innerHeight, w = Math.min(window.innerWidth, Math.round(h * 9 / 19.5)); canvas.style.width = w + "px"; canvas.style.height = h + "px"; };
+        fit(); window.addEventListener("resize", fit);
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
