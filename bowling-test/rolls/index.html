@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Pick the ball roll</title>
+<style>body{margin:0;background:#120d1c;color:#f4ecff;font:17px/1.45 system-ui,sans-serif;padding:20px 16px calc(24px + env(safe-area-inset-bottom));max-width:480px;margin:auto}h1{font-size:24px;margin:0 0 6px}p{margin:0 0 16px;color:#c3b3dd}button{display:block;width:100%;margin:0 0 12px;padding:20px;border:2px solid #6b48a8;border-radius:14px;background:#24163c;color:#fff;font:800 22px system-ui;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .1s ease-out}button:active{transform:scale(.97)}button.on{background:#7b3ff2;border-color:#c9a8ff}</style></head><body>
+<h1>Pick the ball roll</h1><p>Each one is a full throw: the ball lands, rolls, and hits the pins. Tap to hear it, then tell me the letter.</p>
+<div id="b"></div><script>
+var now=null,box=document.getElementById('b');'ABCDEF'.split('').forEach(function(k){var a=new Audio(k+'.mp3');a.preload='auto';var b=document.createElement('button');b.textContent=k;b.onclick=function(){if(now){now.a.pause();now.a.currentTime=0;now.b.className=''}now={a:a,b:b};b.className='on';a.play()};a.onended=function(){b.className=''};box.appendChild(b)})
+</script></body></html>
